@@ -1,0 +1,20 @@
+{
+  "name": "todo-git-lab",
+  "version": "0.1.0",
+  "description": "Team lab: build a Todo app in TypeScript while practising Git branches and merge conflicts",
+  "private": true,
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:a": "tsx --test tests/add.test.ts",
+    "test:b": "tsx --test tests/query.test.ts",
+    "test:c": "tsx --test tests/modify.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": { "node": ">=20" }
+}

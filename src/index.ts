@@ -1,0 +1,9 @@
+// A tiny demo program. Run it with:  npm start
+import { TodoManager, FEATURES_DONE } from "./todo";
+
+const manager = new TodoManager();
+
+console.log("Features done so far:", FEATURES_DONE);
+
+// >>> ADD YOUR DEMO LINES BELOW THIS LINE <<<
+//   Use console.log(...) to show your feature working.
