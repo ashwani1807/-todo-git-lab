@@ -62,6 +62,24 @@ export class TodoManager {
   // >>> ADD YOUR METHODS BELOW THIS LINE <<<
   //   A: add(), addMany()
   //   B: getAll(), getById(), filter()
+    // ----- Person B: get / filter -----
+  getAll(): Todo[] {
+    return [...this.todos];
+  }
+
+  getById(id: number): Todo | undefined {
+    return this.todos.find((t) => t.id === id);
+  }
+
+  filter(options: TodoFilter = {}): Todo[] {
+    return this.todos.filter((t) => {
+      if (options.done !== undefined && t.done !== options.done) return false;
+      if (options.priority !== undefined && t.priority !== options.priority) return false;
+      if (options.search !== undefined && !t.title.toLowerCase().includes(options.search.toLowerCase())) return false;
+      return true;
+    });
+  }
+  // ----- end of Person B -----
   //   C: update(), toggle(), remove(), removeCompleted(), markAllDone(), clearAll()
   //
   //   Start your block with   // ----- Person X: what you built -----
