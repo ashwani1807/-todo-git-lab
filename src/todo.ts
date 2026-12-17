@@ -60,6 +60,40 @@ export class TodoManager {
   }
 
   // >>> ADD YOUR METHODS BELOW THIS LINE <<<
+  add(title: string, priority: Priority = "medium"): Todo {
+    const trimmedTitle = title.trim();
+
+    if (trimmedTitle === "") {
+      throw new Error("Title cannot be empty");
+    }
+
+    const todo: Todo = {
+      id: this.nextId,
+      title: trimmedTitle,
+      done: false,
+      priority: priority
+    };
+
+    this.nextId++;
+
+    this.todos.push(todo);
+
+    return todo;
+  }
+  
+  addMany(titles: string[]): Todo[] {
+    const addedTodos: Todo[] = [];
+
+    for (const title of titles) {
+      if (title.trim() === "") {
+        continue;
+      }
+
+      addedTodos.push(this.add(title));
+    }
+
+    return addedTodos;
+  }
   //   A: add(), addMany()
   //   B: getAll(), getById(), filter()
     // ----- Person B: get / filter -----

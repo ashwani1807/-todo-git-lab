@@ -12,3 +12,12 @@ manager.seed([
   { id: 2, title: "Pay rent", done: true, priority: "high" },
 ]);
 console.log("B's demo:", manager.filter({ done: false }));
+manager.add("Learn TypeScript", "high");
+
+manager.addMany([
+    "Buy milk",
+    "Walk dog",
+    "Read a book"
+]);
+
+console.log("A's demo:", manager.dump());
