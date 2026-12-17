@@ -26,7 +26,11 @@ export interface Todo {
 // >>> ADD YOUR NEW TYPES BELOW THIS LINE <<<
 //   B: TodoFilter  (see your task card)
 //   C: TodoUpdate  (see your task card)
-
+export interface TodoFilter {
+  done?: boolean;
+  priority?: Priority;
+  search?: string;
+}
 
 // ---------- 2. PROGRESS TRACKER --------------------------------------
 // When your feature is finished, edit THIS line and add your feature name.
