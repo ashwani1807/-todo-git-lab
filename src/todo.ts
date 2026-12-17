@@ -36,7 +36,7 @@ export interface TodoFilter {
 // When your feature is finished, edit THIS line and add your feature name.
 //   A -> "add"     B -> "filter"     C -> "update-delete"
 // (Yes, all three of you edit the same line. Expect a conflict!)
-export const FEATURES_DONE: string[] = ["starter"];
+export const FEATURES_DONE: string[] = ["starter", "filter"];
 
 
 // ---------- 3. THE TODO MANAGER --------------------------------------
