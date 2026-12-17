@@ -91,6 +91,35 @@ export class TodoManager {
 
     return todo;
   }
+  remove(id: number): boolean {
+  const before = this.todos.length;
+
+  this.todos = this.todos.filter((t) => t.id !== id);
+
+  return this.todos.length < before;
+}
+removeCompleted(): number {
+  const before = this.todos.length;
+
+  this.todos = this.todos.filter((t) => !t.done);
+
+  return before - this.todos.length;
+}
+markAllDone(): number {
+  let count = 0;
+
+  for (const todo of this.todos) {
+    if (!todo.done) {
+      todo.done = true;
+      count++;
+    }
+  }
+
+  return count;
+}
+clearAll(): void {
+  this.todos = [];
+}
 
   // ----- end of Person C -----
 
