@@ -26,6 +26,8 @@ export interface Todo {
 // >>> ADD YOUR NEW TYPES BELOW THIS LINE <<<
 //   B: TodoFilter  (see your task card)
 //   C: TodoUpdate  (see your task card)
+// Person C: fields that can be updated
+export type TodoUpdate = Partial<Omit<Todo, "id">>;
 
 
 // ---------- 2. PROGRESS TRACKER --------------------------------------
@@ -54,6 +56,43 @@ export class TodoManager {
   dump(): Todo[] {
     return this.todos.map((t) => ({ ...t }));
   }
+    // ----- Person C: update / delete -----
+
+  update(id: number, changes: TodoUpdate): Todo {
+    const todo = this.todos.find((t) => t.id === id);
+
+    if (todo === undefined) {
+      throw new Error(`Todo ${id} not found`);
+    }
+
+    if (changes.title !== undefined) {
+      todo.title = changes.title;
+    }
+
+    if (changes.done !== undefined) {
+      todo.done = changes.done;
+    }
+
+    if (changes.priority !== undefined) {
+      todo.priority = changes.priority;
+    }
+
+    return todo;
+  }
+
+  toggle(id: number): Todo {
+    const todo = this.todos.find((t) => t.id === id);
+
+    if (todo === undefined) {
+      throw new Error(`Todo ${id} not found`);
+    }
+
+    todo.done = !todo.done;
+
+    return todo;
+  }
+
+  // ----- end of Person C -----
 
   // >>> ADD YOUR METHODS BELOW THIS LINE <<<
   //   A: add(), addMany()
